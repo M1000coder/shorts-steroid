@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shorts Steroid — hook, script, storyboard, captions & QC</title>
+<meta name="description" content="Free local-first short-form video planner: scored hooks, timed script, storyboard, caption timing and QC gate. No account.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><p class="eyebrow">Free · local-first · no account · nothing uploaded</p>
+<h1>⚡ Shorts Steroid</h1><p>One idea in. A scored hook, a timed script, a shot-by-shot storyboard, timed captions and an honest QC score out.</p></header>
+<main>
+<section class="card"><div class="row">
+<label>Topic<input id="topic" value="editing videos on your phone"></label>
+<label>Audience<input id="audience" value="beginners"></label>
+<label>Pain it solves<input id="pain" value="wasting hours"></label></div>
+<div class="row"><label>Duration<select id="duration"><option>15</option><option selected>30</option><option>45</option><option>60</option><option>90</option></select></label>
+<label>Speaking speed (wpm)<input id="wpm" type="number" value="160" min="90" max="240"></label>
+<button id="hooksBtn" class="primary">Generate hooks</button></div>
+<h3>Hooks (scored — click to use)</h3><ol id="hooks"></ol>
+<label>Chosen hook<input id="hook" value=""></label>
+<label>Key points (one per line)<textarea id="points" rows="4">Show the finished result first, in frame one.
+Cut every silence so the pace never drops.
+Add word-by-word captions and check them muted.</textarea></label>
+<label>Call to action (exactly one)<input id="cta" value="Save this and follow for part two."></label>
+<button id="buildBtn" class="primary">Build script + storyboard + captions</button></section>
+
+<section class="grid" aria-live="polite">
+<div class="stat"><span id="stHook">–</span><small>hook /100</small></div>
+<div class="stat"><span id="stWords">–</span><small>words / budget</small></div>
+<div class="stat"><span id="stTime">–</span><small>estimated / target</small></div>
+<div class="stat"><span id="stQc">–</span><small>QC score</small></div></section>
+
+<section class="card"><h2>QC gate</h2><p id="verdict"></p><ul id="fixes"></ul>
+<div class="checks">
+<label class="check"><input type="checkbox" id="chk-safeZones"> Text inside safe zones</label>
+<label class="check"><input type="checkbox" id="chk-proofFirst"> Proof/result in first 3s</label>
+<label class="check"><input type="checkbox" id="chk-audioClean"> Voice clear, music ducked</label>
+<label class="check"><input type="checkbox" id="chk-noWatermark"> Clean export, no watermark</label></div></section>
+
+<section class="card"><h2>Script</h2><p id="scriptOut"></p>
+<h2>Storyboard</h2><div class="scroll"><table><thead><tr><th>#</th><th>Time</th><th>Say</th><th>Show</th><th>SFX</th></tr></thead><tbody id="shots"></tbody></table></div>
+<h2>Captions (timed)</h2><ol id="caps"></ol></section>
+
+<section class="card"><h2>Export</h2><div class="row">
+<button data-export="md">Markdown plan</button><button data-export="srt">Captions .srt</button>
+<button data-export="vtt">Captions .vtt</button><button data-export="json">JSON plan</button>
+<button id="copyBtn">Copy plan</button></div><p id="exportMsg" aria-live="polite"></p></section>
+</main>
+<footer>MIT · Works offline once downloaded · Honest limit: scores are craft heuristics, not a virality guarantee. No auto-posting, no fake engagement.</footer>
+<script src="core.js"></script><script src="app.js"></script></body></html>

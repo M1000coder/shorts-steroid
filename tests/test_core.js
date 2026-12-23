@@ -1,0 +1,12 @@
+const assert=require("assert");const C=require("../core.js");let n=0;const t=(name,fn)=>{fn();n++;console.log("ok -",name);};
+t("strong hook beats greeting",()=>{assert.ok(C.scoreHook("3 mistakes beginners make").score>C.scoreHook("Hey guys welcome back to my channel today").score);});
+t("hooks generated+sorted",()=>{const h=C.generateHooks("phone editing","beginners","wasting hours");assert.equal(h.length,12);assert.ok(h[0].score>=h[11].score);});
+t("plan timing sums to duration",()=>{const p=C.buildPlan({topic:"x",hook:"Stop this mistake",points:"One.\nTwo.",cta:"Save this.",duration:30});assert.ok(Math.abs(p.shots.at(-1).endSec-30)<0.2);assert.equal(p.shots[0].kind,"hook");assert.equal(p.shots.at(-1).kind,"cta");});
+t("captions bounded+timed",()=>{const c=C.captions("one two three four five six seven eight nine ten eleven twelve",{wpm:160});c.forEach(x=>{assert.ok(x.text.split(" ").length<=6);assert.ok(x.endSec>x.startSec);});assert.ok(c[1].startSec>=c[0].endSec-0.01);});
+t("srt+vtt",()=>{const c=C.captions("Hello world again now");assert.match(C.toSRT(c),/-->/);assert.ok(C.toVTT(c).startsWith("WEBVTT"));});
+t("qc rewards checks",()=>{const p=C.buildPlan({topic:"x",hook:"3 mistakes you make",points:"Show proof.\nCut silence.",cta:"Save this.",duration:30});const caps=C.captions(p.script);
+ assert.ok(C.qc(p,caps,{safeZones:1,proofFirst:1,audioClean:1,noWatermark:1}).score>C.qc(p,caps,{}).score);});
+t("qc verdict+fixes",()=>{const p=C.buildPlan({topic:"x",hook:"hi",points:"",cta:"",duration:15});const q=C.qc(p,[],{});assert.ok(q.fixes.length>=3);assert.ok(["READY","FIX THEN POST","REWORK"].includes(q.verdict));});
+t("markdown storyboard",()=>{const p=C.buildPlan({topic:"demo",points:"One point."});const caps=C.captions(p.script);assert.ok(C.toMarkdown(p,caps,C.qc(p,caps,{})).includes("Storyboard"));});
+t("empty captions safe",()=>{assert.deepEqual(C.captions(""),[]);});
+console.log(n+" tests passed");

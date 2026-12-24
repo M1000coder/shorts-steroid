@@ -1,6 +1,9 @@
 # Shorts Steroid ⚡
 
-**Hook, script, storyboard, caption timing and QC for short-form video — free and local-first.**
+**Hook, script and storyboard timed to the second — before you film.**
+
+> Proof: 12 scored hooks, a word budget at your speaking speed, shot-by-shot storyboard, caption timing checks and a QC verdict with exact fixes.
+> **Try it: open `index.html`, enter your topic, pick a hook, export captions.**
 
 ![Shorts Steroid hero](assets/hero.svg)
 
@@ -37,4 +40,4 @@ node tests/test_core.js
 
 Scores are craft heuristics, not a virality or algorithm guarantee. No auto-posting, no fake engagement, no scraping.
 
-MIT license — free forever, including commercial use of your own content.
+Free forever, including commercial use of your own content.
